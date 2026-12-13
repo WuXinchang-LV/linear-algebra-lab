@@ -1,0 +1,36 @@
+const lines={
+ ops:'M3 7h8M7 3v8m7-6h7M4 15l6 6m0-6-6 6m10-5h7m-7 4h7',
+ inv:'M6 4H2v16h4m7-10v10H9M6 9h3m-3 6h3m4-10h4m2 0 2-2v6',
+ eig:'M4 4h3q2 0 3 3l7 12q1 2 4 1M4 20l7-11',
+ gram:'M4 3v17h17M4 14h6v6M2 5l2-2 2 2m13 13 2 2-2 2',
+ quad:'M3 17Q12-10 21 17M3 7q9 27 18 0M2 12h20M12 3v18',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ read:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ help:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M9 9a3 3 0 0 1 6 0c0 2-3 2.4-3 4.5M12 17h.01',
+ det:'M3 3v18M21 3v18M8.5 8h.1M15.5 8h.1M8.5 16h.1M15.5 16h.1',
+ rank:'M6 3H2v18h4M18 3h4v18h-4M7 7h10m-6 5h6m-2 5h2',
+ sys:'M8 2C4 2 5 5 5 8c0 2-1 4-3 4 2 0 3 2 3 4 0 3-1 6 3 6M11 6h10m-10 6h8m-8 6h10',
+ span:'M5 19 3 7m-1 3 1-3 2 2M5 19 16 4m-3 .5 3-.5.5 3M5 19l17-4m-3-1.5L22 15l-2 2.5',
+ ind:'M5 19V3m-2.5 3L5 3l2.5 3M5 19h17m-3-2.5 3 2.5-3 2.5M5 19 19 5m-4 .4L19 5l-.4 4M5 19l-2 2',
+ matrix:'M7 3H3v18h4M17 3h4v18h-4M8.5 8.5h.2M15.3 8.5h.2M8.5 15.5h.2M15.3 15.5h.2',
+ steps:'M9 5h12M9 12h9M9 19h12M3 5h1M3 12h1M3 19h1',
+ pen:'m15 5 4 4M3 21l4.7-1L21 6.7c1.5-1.5-2.2-5.3-3.8-3.8L4 16.2z',
+ refresh:'M20 10a8.4 8.4 0 0 0-14.6-4L3 9m0-5v5h5m-4 5a8.4 8.4 0 0 0 14.6 4l2.4-3m0 5v-5h-5',
+ shuffle:'M3 6h2q3 0 5 3m4 6q2 3 5 3h2m-3-3 3 3-3 3M3 18h2q3 0 6-6t8-6h2m-3-3 3 3-3 3',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+ paste:'M9 5H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-3M9 3h6v4H9zM8 12h8m-8 5h5',
+ clear:'m4 17 9-13q1-1.5 2.5-.5L22 8q1 .7 0 2l-8 11H8l-5-4q-1-.8 0-2l1-1M8 10l9 6m-5 5h10',
+ play:'M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20z',
+ bulb:'M9 18c0-4-4-4.5-4-9a7 7 0 0 1 14 0c0 4.5-4 5-4 9H9zm1 3h4',
+ close:'m5 5 14 14M5 19 19 5',
+ check:'m4 12 5 5 11-11',clock:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2',
+ undo:'M4 10h10a6 6 0 0 1 0 12M4 10l6-6m-6 6 6 6',
+ copy:'M9 9h12v13H9zM5 16H3V3h12v2',
+ expand:'M8 4H4v4m16 0V4h-4m4 12v4h-4m-8 0H4v-4',
+ down:'m6 9 6 6 6-6',
+ lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4m-4 5v2',
+};
+export function icon(name,size=20){
+ const dots=['matrix','det'].includes(name);
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${name==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='play'?1.2:1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${lines[name]}"/>${dots?[8.5,15.5].map(x=>[8.5,15.5].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" stroke="none" fill="currentColor"/>`).join('')).join(''):''}</svg>`;
+}

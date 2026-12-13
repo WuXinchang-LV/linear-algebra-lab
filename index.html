@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="robots" content="noindex,nofollow">
+<title>线代研习室 · 交互解题台</title>
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" data-do="home"><img src="mark.svg" alt="" width="38" height="40">线代研习室</button>
+<nav aria-label="主导航">
+<button class="active" data-do="home">解题台</button>
+<button data-do="examples">例题库</button>
+<button data-do="history">学习记录</button>
+</nav>
+<div class="end"><button data-do="reference" aria-label="公式速查"><i data-icon="book"></i><span>公式速查</span></button><b></b><button data-do="help" aria-label="使用帮助" title="使用帮助"><i data-icon="help"></i></button></div>
+</div></header>
+<main>
+<div class="wrap">
+<section class="intro"><div><h1 id="title"></h1><p id="subtitle"></p></div></section>
+<div class="topics" aria-label="选择解题专题" id="topics"></div>
+<div class="workspace">
+<div class="left">
+<section id="editor" class="card" aria-label="题目输入"></section>
+<aside id="tip"></aside>
+</div>
+<section class="card" id="result" aria-label="解题区域">
+<div class="cardtop"><h2><i data-icon="steps"></i><span id="righttitle">解题过程</span></h2>
+<div class="switch"><button data-do="explain"><i data-icon="read"></i>详细讲解</button><button data-do="practice"><i data-icon="pen"></i>自行练习</button></div></div>
+<div id="solution"></div>
+</section>
+</div>
+</div>
+</main>
+<dialog id="dialog" aria-labelledby="dlgtitle"><div id="modal"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
